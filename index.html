@@ -4,8 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FiveM Particle Studio</title>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/controls/OrbitControls.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -562,7 +568,10 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
 <!-- Hidden file input for import -->
 <input type="file" id="file-input" accept=".json" style="display:none" onchange="onFileImport(this)">
 
-<script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
 /* ─────────────────────────────
    PARTICLE DATABASE
 ───────────────────────────────*/
@@ -716,7 +725,7 @@ const camera = new THREE.PerspectiveCamera(60, 1, 0.01, 1000);
 camera.position.set(5, 4, 8);
 camera.lookAt(0,0,0);
 
-const controls = new THREE.OrbitControls(camera, renderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.08;
 
@@ -1682,6 +1691,22 @@ updateCodePanels();
 // Keyboard shortcut hints
 console.log('%cFiveM Particle Studio','color:#00d4ff;font-size:16px;font-weight:bold');
 console.log('Shortcuts: Space=Play/Pause, R=Reset cam, G=Grid, A=Axes, Del=Delete layer, Ctrl+D=Duplicate');
+
+// Expose functions to window (required for inline onclick handlers with ES modules)
+Object.assign(window, {
+  newConfig, importConfig, onFileImport, savePreset, exportLua, exportJSON,
+  filterParticles, toggleCatFilter, toggleCatGroup, selectLibItem,
+  onLibDragStart, addParticleToScene, addLayerFromLib, removeSelectedLayer,
+  selectLayer, toggleLayerVis, deleteLayer, duplicateLayer,
+  setProp, updateRangeVal, toggleColorOverride, toggleLoop, toggleBurstMode,
+  toggleNet, syncColorHex, setSimType,
+  onJsonEdit, formatJSON, copyCode, shareURL, exportResource,
+  loadPreset, deletePreset,
+  onCombinerDrop, removeCombinerItem, clearCombiner, applyCombiner,
+  togglePlay, toggleGrid, toggleAxes, toggleGizmos,
+  resetCam, setCamPreset, setBg, screenshot,
+  switchLibTab, switchPropTab, switchBottomTab,
+});
 </script>
 </body>
 </html>
